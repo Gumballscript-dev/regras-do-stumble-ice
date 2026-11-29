@@ -10,6 +10,7 @@ jobs:
         with: { gradle-version: 8.7 }
       - name: Criar projeto e compilar
         run: |
+          mkdir -p src
           cat > settings.gradle <<'EOF_settings.gradle'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -21,7 +22,7 @@ jobs:
               namespace 'com.miranhax.pc'
               compileSdk 34
               defaultConfig { applicationId 'com.miranhax.pc'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
-              sourceSets.main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['.'] }
+              sourceSets.main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src'] }
           }
           EOF_build.gradle
           cat > AndroidManifest.xml <<'EOF_AndroidManifest.xml'
@@ -46,7 +47,7 @@ jobs:
               </application>
           </manifest>
           EOF_AndroidManifest.xml
-          cat > MainActivity.java <<'EOF_MainActivity.java'
+          cat > src/MainActivity.java <<'EOF_MainActivity.java'
           package com.miranhax.pc;
           
           import android.app.Activity;
